@@ -1,29 +1,27 @@
-# Adaptive PID Controller Gain Scheduling for Single Area Multi Source Load Frequency Control: A Comparative Study of Multiple AI Architectures Under Diverse Operating Scenarios Including Renewable Integration
+# Adaptive PID Gain Scheduling for Multi-Source Load Frequency Control Using Machine Learning
 
-This repository contains an open-access benchmark dataset, MATLAB/Simulink models and machine learning implementations for adaptive Load Frequency Control (LFC) in renewable integrated multi source power systems.
-
-The proposed framework investigates real time adaptive PID gain prediction using machine learning models trained on a large scale PSO optimized dataset generated under diverse operating conditions and parametric uncertainties.
+This repository presents an open-access benchmark dataset and simulation framework for adaptive Load Frequency Control (LFC) in a multi-source renewable-integrated power system. The work focuses on real-time PID gain scheduling using machine learning models trained on a PSO-optimized dataset generated under diverse operating conditions.
 
 ---
 
 # Overview
 
-Modern low-inertia power systems with renewable energy integration experience significant frequency instability due to fluctuating generation, load uncertainty, and nonlinear dynamic behavior. Conventional fixed gain PID controllers often fail to maintain satisfactory dynamic performance across varying operating conditions.
+Modern power systems with high renewable penetration experience frequent frequency instability due to load variations, reduced inertia, and nonlinear dynamics. Conventional fixed-gain PID controllers fail to maintain consistent performance under varying operating conditions.
 
-To address this challenge, this project develops a supervised learning framework that predicts optimal PID controller gains based on current system operating conditions.
+To address this limitation, this work develops a supervised learning framework that maps system operating conditions to optimal PID controller gains.
 
-A comprehensive dataset consisting of approximately 3000 operating scenarios was generated using MATLAB/Simulink and Particle Swarm Optimization (PSO). Multiple AI models were trained and evaluated for adaptive PID gain scheduling under nominal, uncertain, and out-of-distribution operating conditions.
+A dataset of approximately 3000 scenarios is generated using MATLAB/Simulink and Particle Swarm Optimization (PSO), considering parameter uncertainties and load disturbances. Multiple AI models are evaluated for adaptive gain prediction under nominal, uncertain, and out-of-distribution conditions.
 
 ---
 
 # Key Contributions
 
-- Open access benchmark dataset for AI based Load Frequency Control (LFC)
-- PSO optimized adaptive PID gain scheduling framework
-- Multi source power system including thermal, hydro, gas, and renewable wind dynamics
-- Evaluation under parametric uncertainty and unseen operating conditions
-- Comparative analysis of ANN, Decision Tree, XGBoost, and TabTransformer models
-- Reproducible MATLAB and Python implementation
+- Open-access benchmark dataset for AI-based Load Frequency Control (LFC)
+- PSO-based optimal PID gain generation framework
+- Multi-source power system (thermal, hydro, gas, wind integration)
+- Evaluation under uncertainty and out-of-distribution scenarios
+- Comparative study of ANN, Decision Tree, XGBoost, and TabTransformer
+- Fully reproducible MATLAB and Python implementation
 
 ---
 
@@ -32,9 +30,10 @@ A comprehensive dataset consisting of approximately 3000 operating scenarios was
 ```text
 LFC-Benchmark-Dataset/
 │
-├── Dataset/                 # PSO-optimized benchmark dataset
-├── simulink_model/          # MATLAB/Simulink LFC models
-├── AI_Models/               # ANN, DT, XGBoost, TabTransformer
+├── dataset/              # PSO-generated dataset
+├── simulink_model/       # MATLAB/Simulink LFC system
+├── ai_models/            # ANN, DT, XGBoost, TabTransformer
+├── results/              # Simulation outputs and figures
 └── README.md
 ```
 
@@ -42,17 +41,19 @@ LFC-Benchmark-Dataset/
 
 # Dataset Description
 
-The dataset was generated using Particle Swarm Optimization (PSO) across diverse operating conditions with:
+The dataset is generated under varying operating conditions using PSO.
+
+## Operating Conditions
 
 - Step Load Perturbation (SLP): 1% – 10%
-- Parametric uncertainty: ±25%
+- Parameter uncertainty: ±25%
 
 ## Input Features
 
 ```text
 L1, R, Tsg, Kr, Tr, Tt, Tgh, Trs, Trh,
 Tw, bg, cg, Xc, Yc, Tcr, Tf, Tcd,
-Kt, Kh, Kg, Kps, Tps, Tg,
+Kt, Kh, Kg, Kps, Tps, Tg
 ```
 
 ## Output Targets
@@ -63,13 +64,11 @@ Kp2, Ki2, Kd2,
 Kp3, Ki3, Kd3
 ```
 
-The dataset establishes a mapping between system operating conditions and optimal PID controller parameters.
-
 ---
 
 # AI Models
 
-The following machine learning models are implemented and evaluated:
+The following models are implemented and compared:
 
 - Artificial Neural Network (ANN)
 - Decision Tree (DT)
@@ -80,13 +79,11 @@ The following machine learning models are implemented and evaluated:
 
 # Simulation Environment
 
-## MATLAB Environment
-
+## MATLAB/Simulink
 - MATLAB R2024a
 - Simulink
 
-## Python Environment
-
+## Python
 - Python 3.11
 - PyTorch
 - Scikit-learn
@@ -98,48 +95,44 @@ The following machine learning models are implemented and evaluated:
 
 # Benchmark Tasks
 
-This repository supports the following benchmark tasks:
-
-- Adaptive PID gain prediction
-- Stability assessment
-- Frequency response evaluation
-- Robustness analysis under uncertainty
-- Out-of-distribution generalization testing
+- PID gain prediction
+- Stability evaluation
+- Frequency response analysis
+- Robustness under uncertainty
+- Out-of-distribution testing
 
 ---
 
 # Experimental Scenarios
 
-The framework was evaluated under:
-
 - Nominal operating conditions
-- Randomized parameter uncertainty
-- Out-of-distribution extrapolation
+- Parametric uncertainty
+- Extreme extrapolation cases
 - Renewable wind integration
-- Monte Carlo stability analysis
+- Monte Carlo simulations
 
 ---
 
 # Results Summary
 
-Experimental results demonstrate that:
+Key findings:
 
-- Fixed-gain PSO controllers may fail under severe uncertainty conditions
-- ANN and Decision Tree models achieve superior stability robustness
-- Decision Tree achieved the lowest IAE and ITAE under multiple operating conditions
-- XGBoost showed reduced extrapolation capability under unseen disturbances
-- AI-based adaptive gain scheduling significantly improves robustness compared to fixed-gain controllers
+- ANN and Decision Tree show the highest robustness across scenarios
+- Decision Tree achieves lowest IAE in multiple cases
+- XGBoost shows reduced generalization under unseen conditions
+- PSO-based fixed controllers degrade under high uncertainty
+- ANN and DT maintain stability under extreme extrapolation cases
 
 ---
 
 # Citation
 
-If you use this dataset or repository in your research, please cite:
+Citation will be updated after publication.
 
 ```bibtex
 @article{yourpaper2026,
   title={AI-Driven Adaptive PID Gain Scheduling for Multi-Source Load Frequency Control},
-  author={Your Name},
+  author={To be updated},
   journal={IEEE Access},
   year={2026}
 }
@@ -149,17 +142,14 @@ If you use this dataset or repository in your research, please cite:
 
 # License
 
-Dataset License: CC BY 4.0  
-Code License: MIT License
+- Dataset: CC BY 4.0 (to be finalized upon release)
+- Code: MIT License (recommended)
 
 ---
 
 # Contact
 
-For questions, collaboration, or research inquiries:
-
-- Your Name
-- Email: your_email@example.com
+To be updated after publication.
 
 ---
 
