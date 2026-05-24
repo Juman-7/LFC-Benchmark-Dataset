@@ -98,23 +98,18 @@ The following models are implemented and compared:
 
 ---
 
-## Workflow 1
+## Workflow 1: PSO-Based Dataset Generation
 
-![Workflow 1](Figures/workflow_1.png)
-
----
-
-## Workflow 2
-
-![Workflow 2](Figures/workflow_2.png)
+![Workflow 1](Figures/Workflow_1.png)
 
 ---
 
-## Frequency Response
+## Workflow 2: AI-Based Gain Scheduling
 
-![Frequency Response](Figures/Frequency_response.png)
+![Workflow 2](Figures/Workflow_2.png)
 
 ---
+
 
 # Experimental Scenarios
 
@@ -135,7 +130,11 @@ Key findings:
 - XGBoost shows reduced generalization under unseen conditions
 - PSO-based fixed controllers degrade under high uncertainty
 - ANN and DT maintain stability under extreme extrapolation cases
+- 
+## System Performance Under Uncertainty
 
+![Frequency Response](Figures/Frequency_response.png)
+---
 ---
 
 # Citation
