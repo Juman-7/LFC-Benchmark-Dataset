@@ -102,7 +102,7 @@ This section presents the proposed Load Frequency Control (LFC) system architect
 
 The following figure illustrates the multi-source Load Frequency Control system implemented in MATLAB/Simulink.
 
-![LFC System Model](figures/LFC_model.png)
+![LFC System Model](figures/LFC model.png)
 
 ---
 
@@ -110,7 +110,7 @@ The following figure illustrates the multi-source Load Frequency Control system 
 
 The dataset is generated using a PSO-based optimization framework applied over diverse operating scenarios.
 
-![Workflow 1](figures/workflow_1.png)
+![Workflow 1](figures/workflow 1.png)
 
 ---
 
@@ -118,7 +118,7 @@ The dataset is generated using a PSO-based optimization framework applied over d
 
 The machine learning pipeline used for adaptive PID gain prediction is shown below.
 
-![Workflow 2](figures/workflow_2.png)
+![Workflow 2](figures/workflow 2.png)
 
 ---
 
@@ -126,7 +126,7 @@ The machine learning pipeline used for adaptive PID gain prediction is shown bel
 
 The frequency response of the system under parameter variation and disturbance conditions is shown below.
 
-![Frequency Response](figures/frequency_response.png)
+![Frequency Response](figures/Frequency response.png)
 
 ---
 
