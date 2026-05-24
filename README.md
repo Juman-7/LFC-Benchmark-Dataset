@@ -98,19 +98,19 @@ The following models are implemented and compared:
 
 ---
 
-## Workflow 1: PSO-Based Dataset Generation
+## Workflow 1
 
 ![Workflow 1](Figures/workflow_1.png)
 
 ---
 
-## Workflow 2: AI-Based Gain Scheduling
+## Workflow 2
 
 ![Workflow 2](Figures/workflow_2.png)
 
 ---
 
-## System Performance Under Uncertainty
+## Frequency Response
 
 ![Frequency Response](Figures/Frequency_response.png)
 
