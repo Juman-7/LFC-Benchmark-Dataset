@@ -94,19 +94,19 @@ The following models are implemented and compared:
 
 ## System Model
 
-![LFC System Model](./Figures/LFC_model.png)
+![LFC System Model](LFC/Figures/LFC_model.png)
 
 ---
 
 ## Workflow 1: PSO-Based Dataset Generation
 
-![Workflow 1](./Figures/Workflow_1.png)
+![Workflow 1](LFC/Figures/Workflow_1.png)
 
 ---
 
 ## Workflow 2: AI-Based Gain Scheduling
 
-![Workflow 2](./Figures/Workflow_2.png)
+![Workflow 2](LFC/Figures/Workflow_2.png)
 
 ---
 
