@@ -130,7 +130,6 @@ Key findings:
 - XGBoost shows reduced generalization under unseen conditions
 - PSO-based fixed controllers degrade under high uncertainty
 - ANN and DT maintain stability under extreme extrapolation cases
-- 
 ## System Performance Under Uncertainty
 
 ![Frequency Response](LFC/Figures/Frequency_response.png)
