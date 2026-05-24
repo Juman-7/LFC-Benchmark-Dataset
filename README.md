@@ -1,5 +1,4 @@
-# Adaptive PID Gain Scheduling for Multi-Source Load Frequency Control Using Machine Learning
-
+# Adaptive PID Controller Gain Scheduling for Single Area Multi Source Load Frequency Control: A Comparative Study of Multiple AI Architectures Under Diverse Operating Scenarios Including Renewable Integration
 This repository presents an open-access benchmark dataset and simulation framework for adaptive Load Frequency Control (LFC) in a multi-source renewable-integrated power system. The work focuses on real-time PID gain scheduling using machine learning models trained on a PSO-optimized dataset generated under diverse operating conditions.
 
 ---
