@@ -133,7 +133,7 @@ Key findings:
 - 
 ## System Performance Under Uncertainty
 
-![Frequency Response](Figures/Frequency_response.png)
+![Frequency Response](LFC/Figures/Frequency_response.png)
 ---
 ---
 
