@@ -92,13 +92,41 @@ The following models are implemented and compared:
 
 ---
 
-# Benchmark Tasks
+# System Overview and Methodology
 
-- PID gain prediction
-- Stability evaluation
-- Frequency response analysis
-- Robustness under uncertainty
-- Out-of-distribution testing
+This section presents the proposed Load Frequency Control (LFC) system architecture, dataset generation workflow, and performance evaluation under parameter uncertainty.
+
+---
+
+## 1. LFC System Model
+
+The following figure illustrates the multi-source Load Frequency Control system implemented in MATLAB/Simulink.
+
+![LFC System Model](figures/LFC_model.png)
+
+---
+
+## 2. Dataset Generation Workflow
+
+The dataset is generated using a PSO-based optimization framework applied over diverse operating scenarios.
+
+![Workflow 1](figures/workflow_1.png)
+
+---
+
+## 3. AI-Based Gain Scheduling Framework
+
+The machine learning pipeline used for adaptive PID gain prediction is shown below.
+
+![Workflow 2](figures/workflow_2.png)
+
+---
+
+## 4. System Performance Under Uncertainty
+
+The frequency response of the system under parameter variation and disturbance conditions is shown below.
+
+![Frequency Response](figures/frequency_response.png)
 
 ---
 
