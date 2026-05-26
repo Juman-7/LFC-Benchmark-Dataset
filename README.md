@@ -19,7 +19,7 @@ A dataset of approximately 3000 scenarios is generated using MATLAB/Simulink and
 - PSO-based optimal PID gain generation framework
 - Multi-source power system (thermal, hydro, gas, wind integration)
 - Evaluation under uncertainty and out-of-distribution scenarios
-- Comparative study of ANN, Decision Tree, XGBoost, and TabTransformer
+- Comparative study of ANN, Random forest Regression, XGBoost, and TabTransformer
 - Fully reproducible MATLAB and Python implementation
 
 ---
@@ -31,7 +31,7 @@ LFC-Benchmark-Dataset/
 │
 ├── dataset/              # PSO-generated dataset
 ├── simulink_model/       # MATLAB/Simulink LFC system
-├── ai_models/            # ANN, DT, XGBoost, TabTransformer
+├── ai_models/            # ANN, RFR, XGBoost, TabTransformer
 ├── results/              # Simulation outputs and figures
 └── README.md
 ```
@@ -70,7 +70,7 @@ Kp3, Ki3, Kd3
 The following models are implemented and compared:
 
 - Artificial Neural Network (ANN)
-- Decision Tree (DT)
+- Random forest regression (RFR)
 - XGBoost
 - TabTransformer
 
@@ -126,7 +126,7 @@ The following models are implemented and compared:
 Key findings:
 
 - ANN and Decision Tree show the highest robustness across scenarios
-- Decision Tree achieves lowest IAE in multiple cases
+- RFR achieves lowest IAE in multiple cases
 - XGBoost shows reduced generalization under unseen conditions
 - PSO-based fixed controllers degrade under high uncertainty
 - ANN and DT maintain stability under extreme extrapolation cases
