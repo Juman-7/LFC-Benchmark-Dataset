@@ -125,11 +125,11 @@ The following models are implemented and compared:
 
 Key findings:
 
-- ANN and Decision Tree show the highest robustness across scenarios
+- ANN and RFR show the highest robustness across scenarios
 - RFR achieves lowest IAE in multiple cases
 - XGBoost shows reduced generalization under unseen conditions
 - PSO-based fixed controllers degrade under high uncertainty
-- ANN and DT maintain stability under extreme extrapolation cases
+- ANN and RFR maintain stability under extreme extrapolation cases
 ## System Performance Under Uncertainty
 
 ![Frequency Response](LFC/Figures/Frequency_response.png)
