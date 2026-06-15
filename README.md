@@ -141,12 +141,7 @@ Key findings:
 Citation will be updated after publication.
 
 ```bibtex
-@article{yourpaper2026,
-  title={AI-Driven Adaptive PID Gain Scheduling for Multi-Source Load Frequency Control},
-  author={To be updated},
-  journal={IEEE Access},
-  year={2026}
-}
+
 ```
 
 ---
