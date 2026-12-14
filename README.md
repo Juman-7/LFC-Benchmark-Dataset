@@ -39,12 +39,6 @@ The dataset contains 23 input features (load disturbance and 22 plant parameters
 
 The proposed framework achieved approximately **217× faster selection** than same-budget per-scenario Simulink PSO. Ablation analysis showed that stability verification and candidate selection, rather than ANN prediction alone, provide the primary robustness.
 
-## System Model and Results
-
-![LFC System Model](LFC/Figures/LFC_model.png)
-
-![Frequency Response](LFC/Figures/Frequency_response.png)
-
 ## Software Requirements
 
 - MATLAB R2024a
