@@ -1,164 +1,81 @@
-# AI-Based Adaptive PID Gain Scheduling for Robust Load Frequency Control Under Unseen Operating Conditions
-This repository presents an open-access benchmark dataset and simulation framework for adaptive Load Frequency Control (LFC) in a multi-source renewable-integrated power system. The work focuses on real-time PID gain scheduling using machine learning models trained on a PSO-optimized dataset generated under diverse operating conditions.
+# Verify-and-Select PID Gain Scheduling for Robust Load Frequency Control
 
----
+This repository provides an open-access benchmark dataset and MATLAB/Simulink framework for stability-checked PID gain scheduling in a single-area multi-source Load Frequency Control (LFC) system.
 
-# Overview
+The proposed **verify-and-select framework** combines an offline Particle Swarm Optimization (PSO)-generated gain library, Artificial Neural Network (ANN) predictions, nearest-neighbour retrieval, and a robust fixed gain. Candidate controllers are screened using closed-loop pole verification, and the stable candidate with the lowest predicted ITAE is selected.
 
-Modern power systems with high renewable penetration experience frequent frequency instability due to load variations, reduced inertia, and nonlinear dynamics. Conventional fixed-gain PID controllers fail to maintain consistent performance under varying operating conditions.
+## Key Contributions
 
-To address this limitation, this work develops a supervised learning framework that maps system operating conditions to optimal PID controller gains.
+- PSO-optimized gain library containing 3000 scenarios.
+- ANN-based gain prediction and 30-nearest-neighbour retrieval.
+- Closed-loop stability-margin verification and gain repair.
+- ITAE-based candidate selection without online optimization.
+- Robustness evaluation under parameter uncertainty and OOD conditions.
+- MATLAB/Simulink benchmark models and supporting research resources.
 
-A dataset of approximately 3000 scenarios is generated using MATLAB/Simulink and Particle Swarm Optimization (PSO), considering parameter uncertainties and load disturbances. Multiple AI models are evaluated for adaptive gain prediction under nominal, uncertain, and out-of-distribution conditions.
+## Dataset Description
 
----
+The dataset contains 23 input features (load disturbance and 22 plant parameters) and nine optimized PID gains.
 
-# Key Contributions
+| Operating regime | Parameter variation | Load step |
+|---|---:|---:|
+| Normal | ±25% | 1–10% |
+| Hard (OOD) | ±45% | 10–15% |
 
-- Open-access benchmark dataset for AI-based Load Frequency Control (LFC)
-- PSO-based optimal PID gain generation framework
-- Multi-source power system (thermal, hydro, gas, wind integration)
-- Evaluation under uncertainty and out-of-distribution scenarios
-- Comparative study of ANN, Random forest Regression, XGBoost, and TabTransformer
-- Fully reproducible MATLAB and Python implementation
+**PID output variables:**
+`Kp1, Ki1, Kd1, Kp2, Ki2, Kd2, Kp3, Ki3, Kd3`
 
----
+## Main Experimental Findings
 
-# Repository Structure
+| Evaluation | Result |
+|---|---|
+| Nominal PSO failure rate (500 hard plants) | 16.4% |
+| Raw ANN failure rate | 7.2% |
+| Proposed framework failure rate | 0/500 |
+| Simulink stability validation | 30/30 plants |
+| Parameter-estimation errors (standard selector) | 0/200 failures up to ±20% |
+| Median ITAE (proposed vs. PSO) | 0.729 vs. 0.797 |
+| Online selection time | 1.1 s vs. 239 s for PSO |
 
-```text
-LFC-Benchmark-Dataset/
-│
-├── dataset/              # PSO-generated dataset
-├── simulink_model/       # MATLAB/Simulink LFC system
-├── ai_models/            # ANN, RFR, XGBoost, TabTransformer
-├── results/              # Simulation outputs and figures
-└── README.md
-```
+The proposed framework achieved approximately **217× faster selection** than same-budget per-scenario Simulink PSO. Ablation analysis showed that stability verification and candidate selection, rather than ANN prediction alone, provide the primary robustness.
 
----
-
-# Dataset Description
-
-The dataset is generated under varying operating conditions using PSO.
-
-## Operating Conditions
-
-- Step Load Perturbation (SLP): 1% – 10%
-- Parameter uncertainty: ±25%
-
-## Input Features
-
-```text
-L1, R, Tsg, Kr, Tr, Tt, Tgh, Trs, Trh,
-Tw, bg, cg, Xc, Yc, Tcr, Tf, Tcd,
-Kt, Kh, Kg, Kps, Tps, Tg
-```
-
-## Output Targets
-
-```text
-Kp1, Ki1, Kd1,
-Kp2, Ki2, Kd2,
-Kp3, Ki3, Kd3
-```
-
----
-
-# AI Models
-
-The following models are implemented and compared:
-
-- Artificial Neural Network (ANN)
-- Random forest regression (RFR)
-- XGBoost
-- TabTransformer
-
----
-
-# Simulation Environment
-
-## MATLAB/Simulink
-- MATLAB R2024a
-- Simulink
-
-## Python
-- Python 3.11
-- PyTorch
-- Scikit-learn
-- XGBoost
-- NumPy
-- Pandas
-
----
-
-## System Model
+## System Model and Results
 
 ![LFC System Model](LFC/Figures/LFC_model.png)
 
----
-
-## Workflow 1: PSO-Based Dataset Generation
-
-![Workflow 1](LFC/Figures/Workflow_1.png)
-
----
-
-## Workflow 2: AI-Based Gain Scheduling
-
-![Workflow 2](LFC/Figures/Workflow_2.png)
-
----
-
-
-# Experimental Scenarios
-
-- Nominal operating conditions
-- Parametric uncertainty
-- Extreme extrapolation cases
-- Renewable wind integration
-- Monte Carlo simulations
-
----
-
-# Results Summary
-
-Key findings:
-
-- ANN and RFR show the highest robustness across scenarios
-- RFR achieves lowest IAE in multiple cases
-- XGBoost shows reduced generalization under unseen conditions
-- PSO-based fixed controllers degrade under high uncertainty
-- ANN and RFR maintain stability under extreme extrapolation cases
-## System Performance Under Uncertainty
-
 ![Frequency Response](LFC/Figures/Frequency_response.png)
----
----
 
-# Citation
+## Software Requirements
 
-Citation will be updated after publication.
+- MATLAB R2024a
+- Simulink
+- Python 3.11
+- PyTorch
+- Scikit-learn
+- NumPy and Pandas
 
-```bibtex
+## Repository Contents
 
-```
+The repository provides the PSO-generated dataset, MATLAB/Simulink LFC models, ANN implementation, supporting scripts, and experimental results.
 
----
+## Data Availability
 
-# License
+The PSO-optimized gain library, MATLAB/Simulink models, and supporting resources are available at:
 
-- Dataset: CC BY 4.0 (to be finalized upon release)
-- Code: MIT License (recommended)
+**https://github.com/Juman-7/LFC-Benchmark-Dataset**
 
----
+## Citation
 
-# Contact
+Citation information will be updated following publication of the associated research article.
 
-To be updated after publication.
+## License
 
----
+Dataset and source-code licensing terms will be specified in the repository's release documentation.
 
-# Disclaimer
+## Contact
 
-This repository is intended for academic and research purposes only.
+For questions, technical discussions, or reproducibility issues, please open an issue in this repository.
+
+## Disclaimer
+
+This repository is intended for academic and research purposes. Reported stability and performance results are based on the specified models, uncertainty ranges, and simulation experiments; they do not guarantee real-world power-system performance.
